@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@theme {
+  --color-chalk:#F1F0EA; --color-asphalt:#202322; --color-graphite:#555B58; --color-volt:#D8FF3F; --color-concrete:#C9CBC6;
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-stat: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+html{background:#F1F0EA;color:#202322;scroll-behavior:auto}
+body{font-family:"Inter Variable",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:#D8FF3F;color:#202322}
+.grid-lines{background-image:linear-gradient(to right,rgba(32,35,34,.08) 1px,transparent 1px);background-size:calc(100%/12) 100%}
+.label{font-family:"Barlow Condensed";text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:600}
+.stat{font-family:"Barlow Condensed";font-weight:600;letter-spacing:.02em}
+.display{font-family:"Space Grotesk Variable";font-weight:700;letter-spacing:-.045em;line-height:.88;text-transform:uppercase}
+.line-mask{display:block;overflow:hidden;padding-bottom:.08em}
+.line-mask>span{display:block;will-change:transform}
+.noscroll::-webkit-scrollbar{display:none}.noscroll{scrollbar-width:none}
+.marquee{animation:marq 28s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;padding:1rem 1.5rem;transition:transform .2s,background .2s,color .2s}
+.btn:active{transform:scale(.97)}
+.btn-volt{background:#D8FF3F;color:#202322}.btn-volt:hover{background:#202322;color:#D8FF3F}
+.btn-dark{background:#202322;color:#F1F0EA}.btn-dark:hover{background:#D8FF3F;color:#202322}
+.btn-ghost{border:1.5px solid currentColor}.btn-ghost:hover{background:#202322;color:#F1F0EA;border-color:#202322}
+.focus-ring:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #D8FF3F;outline-offset:2px;box-shadow:0 0 0 4px #202322}
+@media (prefers-reduced-motion:reduce){.marquee{animation:none}}
