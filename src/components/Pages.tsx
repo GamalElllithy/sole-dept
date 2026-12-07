@@ -14,7 +14,7 @@ import { Reveal } from './Reveal';
 const ShoeSceneLazy = lazy(() => import('./ShoeScene'));
 const ShoeScene = (props: any) => <Suspense fallback={<div className="grid h-full place-items-center label">Loading 3D…</div>}><ShoeSceneLazy {...props} /></Suspense>;
 
-const Head = ({ k, t, d }: { k: string; t: string; d?: string }) => <div className="border-b border-asphalt/15 py-10 md:py-14"><p className="label text-graphite">{k}</p><h1 className="display mt-2 text-6xl md:text-[9rem]">{t}</h1>{d && <p className="mt-4 max-w-xl text-lg text-graphite">{d}</p>}</div>;
+const Head = ({ k, t, d }: { k: string; t: string; d?: string }) => <div className="border-b border-asphalt/15 py-10 md:py-14"><p className="label text-graphite">{k}</p><h1 className={`display mt-2 md:text-[9rem] ${t.length > 9 ? 'text-4xl sm:text-6xl' : 'text-6xl'}`}>{t}</h1>{d && <p className="mt-4 max-w-xl text-lg text-graphite">{d}</p>}</div>;
 
 export function DropPage() {
   const [now, setNow] = useState<number | null>(null);

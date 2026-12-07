@@ -42,9 +42,10 @@ export default function ShopClient() {
       <Group title="Usage" open={false}>{USAGES.map((m) => chk(m, f.usage.includes(m), () => setF({ ...f, usage: toggle(f.usage, m) })))}</Group>
       <Group title="Availability">{chk('In stock only', f.stock, () => setF({ ...f, stock: !f.stock }))}</Group>
     </div>);
+  const title = f.category.length === 1 ? f.category[0] : f.usage.length === 1 ? f.usage[0] : 'Shop all'
   return (
     <div className="mx-auto max-w-[1600px] px-4 pb-24 md:px-8">
-      <div className="border-b border-asphalt/15 py-10 md:py-14"><p className="label text-graphite">Home / Shop{f.category.length === 1 ? ` / ${f.category[0]}` : ''}</p><h1 className="display mt-2 text-6xl md:text-[9rem]">{f.category.length === 1 ? f.category[0] : f.usage.length === 1 ? f.usage[0] : 'Shop all'}</h1></div>
+      <div className="border-b border-asphalt/15 py-10 md:py-14"><p className="label text-graphite">Home / Shop{f.category.length === 1 ? ` / ${f.category[0]}` : ''}</p><h1 className={`display mt-2 md:text-[9rem] ${title.length > 9 ? 'text-4xl sm:text-6xl' : 'text-6xl'}`}>{title}</h1></div>
       <div className="sticky top-16 z-30 flex items-center justify-between gap-3 border-b border-asphalt/15 bg-chalk py-3">
         <button onClick={() => setDrawer(true)} className="btn btn-ghost py-2.5 lg:hidden"><SlidersHorizontal size={15} />Filters{count ? ` (${count})` : ''}</button>
         <p className="label hidden lg:block">{list.length} products</p>
