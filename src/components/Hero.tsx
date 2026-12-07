@@ -26,7 +26,7 @@ export default function Hero() {
             <span className="line-mask hl"><span>Not just</span></span><span className="line-mask hl"><span>a pair.</span></span>
             <span className="line-mask hl"><span className="text-asphalt/85"><span className="bg-volt px-[.08em]">A point</span></span></span><span className="line-mask hl"><span>of view.</span></span>
           </h1>
-          <div className="hero-scene absolute inset-y-[-10%] right-[-12%] z-0 w-[85%] md:right-[-4%] md:w-[62%]">
+          <div className="hero-scene absolute inset-y-[-10%] right-[4%] z-0 w-[85%] md:right-[-4%] md:w-[62%]">
             <div className="absolute inset-0"><ShoeScene variant={v} pointer /></div>
           </div>
           <div className="pointer-events-none absolute bottom-6 right-4 z-10 hidden gap-2 md:flex md:flex-col">
