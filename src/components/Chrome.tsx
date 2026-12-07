@@ -36,13 +36,13 @@ export function Footer() {
   return (
     <footer className="bg-asphalt text-chalk">
       <div className="mx-auto max-w-[1600px] px-4 py-16 md:px-8">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6"><p className="label text-volt">Newsletter</p><h2 className="display mt-3 text-5xl md:text-7xl">First to the drop.</h2><p className="mt-4 max-w-md text-concrete">Release dates, restocks and stories from the shoe world. One email a week, no noise.</p>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-6"><p className="label text-volt">Newsletter</p><h2 className="display mt-3 text-5xl md:text-7xl">First to the drop.</h2><p className="mt-4 max-w-md text-concrete">Release dates, restocks and stories from the shoe world. One email a week, no noise.</p>
             {done ? <p className="mt-6 inline-block bg-volt px-4 py-3 font-medium text-asphalt">You are in. See you at the next drop.</p> :
               <form noValidate className="mt-6 flex max-w-md" onSubmit={(e) => { e.preventDefault(); if (!/^\S+@\S+\.\S+$/.test(email)) { setErr('Enter a valid email address'); return; } setErr(''); setDone(true); }}>
                 <input aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" className="min-w-0 flex-1 border border-graphite bg-transparent px-4 py-3 placeholder:text-graphite" /><button className="btn btn-volt">Join</button></form>}
             {err && <p className="mt-2 text-sm text-volt">{err}</p>}</div>
-          <div className="grid grid-cols-2 gap-8 lg:col-span-6 lg:grid-cols-3">
+          <div className="grid min-w-0 grid-cols-2 gap-8 lg:col-span-6 lg:grid-cols-3">
             <div><p className="label text-graphite">Shop</p><ul className="mt-4 space-y-2">{CATEGORIES.map((c) => <li key={c}><Link className="hover:text-volt" href={`/shop/?category=${c}`}>{c}</Link></li>)}</ul></div>
             <div><p className="label text-graphite">Explore</p><ul className="mt-4 space-y-2">{[['Drop', '/drop/'], ['Stories', '/stories/'], ['Find your pair', '/find-your-pair/'], ['Compare', '/compare/'], ['Size guide', '/size-guide/'], ['Wishlist', '/wishlist/']].map(([n, h]) => <li key={n}><Link className="hover:text-volt" href={h}>{n}</Link></li>)}</ul></div>
             <div><p className="label text-graphite">Help</p><ul className="mt-4 space-y-2 text-concrete"><li>Free shipping over $150</li><li>30 day returns</li><li>Secure checkout</li></ul></div>

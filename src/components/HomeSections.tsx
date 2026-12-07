@@ -75,7 +75,7 @@ export function Rotation() {
           const items = PRODUCTS.filter((p) => p.rotation === r && p.category !== 'Accessories').slice(0, 4);
           return (
             <div key={r} className="flex shrink-0 items-center gap-4 lg:gap-6">
-              <div className="flex w-[78vw] shrink-0 flex-col justify-end bg-asphalt p-6 text-chalk sm:w-[60vw] lg:h-[60vh] lg:w-[26vw]"><span className="stat text-8xl text-volt">0{i + 1}</span><h3 className="display mt-4 text-4xl md:text-5xl">{r}</h3><p className="mt-3 text-concrete">{['The pairs you reach for first.', 'Tools for pace, grip and court time.', 'Silhouettes that earned their place.'][i]}</p><Link href="/shop/" className="label mt-6 flex items-center gap-2 text-volt">Shop all <ArrowRight size={14} /></Link></div>
+              <div className="flex w-[78vw] shrink-0 flex-col justify-end bg-asphalt p-6 text-chalk sm:w-[60vw] lg:h-[60vh] lg:w-[26vw]"><span className="stat text-8xl text-volt">0{i + 1}</span><h3 className="display mt-4 text-3xl sm:text-4xl md:text-5xl">{r}</h3><p className="mt-3 text-concrete">{['The pairs you reach for first.', 'Tools for pace, grip and court time.', 'Silhouettes that earned their place.'][i]}</p><Link href="/shop/" className="label mt-6 flex items-center gap-2 text-volt">Shop all <ArrowRight size={14} /></Link></div>
               {items.map((p) => <div key={p.slug} className="w-[62vw] shrink-0 sm:w-[40vw] lg:w-[19vw]"><ProductCard p={p} /></div>)}
             </div>);
         })}
